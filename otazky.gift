@@ -1,0 +1,682 @@
+// ============================================================
+//  Banka otázek ZPI – Zpracování informací – cvičení
+//  SPŠE Havířov | Ing. David Zimniok
+//  Formát: Moodle GIFT
+//  Kódování: UTF-8
+// ============================================================
+
+// ============================================================
+$CATEGORY: ZPI/01 Úvod do Octave
+// ============================================================
+
+::01-01:: Jaký příkaz v Octave vytvoří vektor 1000 rovnoměrně rozmístěných hodnot od 0 do 0.04?
+{
+  =linspace(0, 0.04, 1000)
+  ~linspace(0, 1000, 0.04)
+  ~(0\:0.04)\:1000
+  ~zeros(0, 0.04, 1000)
+}
+
+::01-02:: Jak se v Octave vypočítá RMS hodnota vektoru \`y\`?
+{
+  =sqrt(mean(y .^ 2))
+  ~mean(sqrt(y))
+  ~sqrt(sum(y))
+  ~std(y)
+}
+
+::01-03:: Co dělá příkaz \`clear all\` na začátku skriptu?
+{
+  =Smaže všechny proměnné z pracovního prostoru
+  ~Zavře všechna okna grafů
+  ~Smaže historii příkazů
+  ~Restartuje Octave
+}
+
+::01-04:: Příkaz \`close all\` v Octave:
+{
+  =Zavře všechna otevřená okna grafů (figure)
+  ~Ukončí program Octave
+  ~Uzavře otevřené soubory
+  ~Vymaže pracovní prostor
+}
+
+::01-05:: Jaká funkce v Octave vykreslí sloupcový graf (histogram)?
+{
+  =hist()
+  ~plot()
+  ~bar()
+  ~stem()
+}
+
+::01-06:: Operátor \`.*\` v Octave provede:
+{
+  =Prvkové násobení dvou vektorů/matic
+  ~Maticové násobení
+  ~Skalární součin
+  ~Transpozici matice
+}
+
+::01-07:: Funkce \`subplot(2,1,1)\` v Octave:
+{
+  =Vybere první ze dvou grafů řazených pod sebou
+  ~Vytvoří 2×1 matici
+  ~Nastaví 2 osy X a 1 osu Y
+  ~Vybere druhý ze dvou grafů vedle sebe
+}
+
+::01-08:: Jak se v Octave přidá legenda k grafu?
+{
+  =legend({'křivka 1', 'křivka 2'})
+  ~title({'křivka 1', 'křivka 2'})
+  ~label({'křivka 1', 'křivka 2'})
+  ~ylabel({'křivka 1', 'křivka 2'})
+}
+
+::01-09:: Co je výstupem funkce \`max(y)\` v Octave, je-li \`y\` vektor?
+{
+  =Maximální hodnota vektoru y
+  ~Index maximálního prvku
+  ~Vektor seřazený sestupně
+  ~Absolutní maximum vektoru
+}
+
+::01-10:: Příkaz \`[val, idx] = max(y)\` vrátí:
+{
+  =Maximální hodnotu val a její index idx
+  ~Minimum a maximum vektoru y
+  ~Průměr a rozptyl
+  ~Délku a součet vektoru
+}
+
+::01-11:: Soubor s příponou \`.m\` v Octave je:
+{
+  =Skript nebo funkce v jazyce Octave/MATLAB
+  ~Binární data
+  ~Kompilovaný strojový kód
+  ~Konfigurační soubor prostředí
+}
+
+::01-12:: Příkaz \`fprintf('Výsledek: %.2f\n', x)\` zobrazí číslo x s přesností:
+{
+  =Dvě desetinná místa
+  ~Dvě platné číslice
+  ~Dvě čísla za desetinnou čárkou v exponenciálním formátu
+  ~Zaokrouhlené na celé číslo
+}
+
+
+// ============================================================
+$CATEGORY: ZPI/02 Vzorkování a kvantování
+// ============================================================
+
+::02-01:: Co říká Nyquistův–Shannonův teorém o vzorkování?
+{
+  =Vzorkovací frekvence musí být alespoň dvakrát vyšší než nejvyšší frekvence v signálu
+  ~Vzorkovací frekvence musí být rovna nejvyšší frekvenci v signálu
+  ~Signál lze vzorkovat libovolnou frekvencí bez ztráty informace
+  ~Vzorkovací frekvence musí být alespoň desetkrát vyšší než nejvyšší frekvence
+}
+
+::02-02:: Jak se nazývá jev, kdy aliasovaná složka se jeví jako nižší frekvence než skutečná?
+{
+  =Aliasing
+  ~Kvantizační šum
+  ~Gibbsův jev
+  ~Dopplerův jev
+}
+
+::02-03:: Signál má nejvyšší složku 4 kHz. Jaká je minimální vzorkovací frekvence?
+{
+  =8 kHz
+  ~4 kHz
+  ~2 kHz
+  ~16 kHz
+}
+
+::02-04:: Jak se nazývá filtr zařazený před A/D převodníkem, který odstraňuje složky nad $$f_s/2$$?
+{
+  =Anti-aliasing filtr
+  ~Rekonstrukční filtr
+  ~FIR filtr
+  ~Pásmová propust
+}
+
+::02-05:: Kvantizační šum je způsoben:
+{
+  =Zaokrouhlením vzorků na nejbližší kvantizační úroveň
+  ~Příliš nízkou vzorkovací frekvencí
+  ~Nedostatečnou délkou záznamu signálu
+  ~Šumem v analogovém obvodu před vzorkováním
+}
+
+::02-06:: 8bitový A/D převodník má kolik kvantizačních úrovní?
+{
+  =256
+  ~128
+  ~512
+  ~64
+}
+
+::02-07:: Bandpass sampling (podvzorkování) umožňuje:
+{
+  =Vzorkovat pásmový signál frekvencí nižší než $$f_c$$, pokud je splněna podmínka zachování pásma
+  ~Vzorkovat libovolný signál libovolnou frekvencí
+  ~Eliminovat aliasing bez anti-aliasing filtru
+  ~Zvýšit dynamický rozsah A/D převodníku
+}
+
+::02-08:: Zvýšení počtu bitů A/D převodníku o 1 bit:
+{
+  =Zdvojnásobí počet kvantizačních úrovní
+  ~Zdvojnásobí vzorkovací frekvenci
+  ~Sníží aliasing
+  ~Nemá vliv na kvalitu záznamu
+}
+
+::02-09:: Funkce \`resample(x, p, q)\` v Octave:
+{
+  =Převzorkuje signál v poměru p/q
+  ~Opakuje signál p-krát a zkrátí na q vzorků
+  ~Vypočítá DFT v p bodech
+  ~Vrátí prvních q vzorků vektoru x
+}
+
+
+// ============================================================
+$CATEGORY: ZPI/03 Přímá digitální syntéza (DDS)
+// ============================================================
+
+::03-01:: Co je DDS (Direct Digital Synthesis)?
+{
+  =Metoda generování signálů z předpočítané tabulky (wavetable) s fázovým akumulátorem
+  ~Analogový oscilátor řízený digitálním signálem
+  ~Metoda A/D převodu s přímým vzorkováním
+  ~Způsob komprese digitálního audio signálu
+}
+
+::03-02:: Fázový akumulátor v DDS obvodu:
+{
+  =Každý takt přičítá fázový přírůstek (phase increment) a adresuje tabulku sinusu
+  ~Ukládá vzorky vstupního signálu do paměti
+  ~Řídí vzorkovací frekvenci D/A převodníku
+  ~Vypočítává FFT výstupního signálu
+}
+
+::03-03:: Jaká je výstupní frekvence DDS při hodinové frekvenci $$f_{clk}$$, velikosti fázového slova N bitů a fázovém přírůstku M?
+{
+  =$$f_{out} = \frac{M \cdot f_{clk}}{2^N}$$
+  ~$$f_{out} = \frac{f_{clk}}{M}$$
+  ~$$f_{out} = \frac{2^N \cdot f_{clk}}{M}$$
+  ~$$f_{out} = \frac{M \cdot 2^N}{f_{clk}}$$
+}
+
+::03-04:: Co je NCO (Numerically Controlled Oscillator)?
+{
+  =Fázový akumulátor + adresování tabulky sinusu – základ DDS
+  ~Napěťově řízený oscilátor (VCO) s digitálním řízením
+  ~Číslicový filtr pro potlačení harmonických složek
+  ~Rekonstrukční LP filtr za D/A převodníkem
+}
+
+::03-05:: Proč je za D/A převodníkem v DDS řetězci zařazen rekonstrukční filtr?
+{
+  =Odstraní schodovitý průběh a složky okolo násobků $$f_{clk}$$ (image)
+  ~Zesílí výstupní signál na požadovanou amplitudu
+  ~Nastaví fázový posuv výstupního signálu
+  ~Převede digitální signál zpět na analogový
+}
+
+::03-06:: Spektrální čistota výstupu DDS závisí především na:
+{
+  =Délce wavetable (bitové šířce adresy) a přesnosti D/A převodníku
+  ~Pouze na hodinové frekvenci $$f_{clk}$$
+  ~Počtu bitů fázového přírůstku M
+  ~Délce rekonstrukčního filtru
+}
+
+::03-07:: Výhoda DDS oproti analogovému VCO je:
+{
+  =Přesné a rychlé přeladění frekvence pouhou změnou čísla M
+  ~Nižší fázový šum
+  ~Jednodušší hardware bez D/A převodníku
+  ~Neomezené výstupní kmitočty
+}
+
+
+// ============================================================
+$CATEGORY: ZPI/04 Syntéza a analýza signálu
+// ============================================================
+
+::04-01:: Fourierova řada rozkládá periodický signál na:
+{
+  =Součet harmonických složek (sinusů a kosinusů násobků základní frekvence)
+  ~Součet exponenciálních funkcí
+  ~Součet náhodných složek s různými frekvencemi
+  ~Diferenciální rovnice popisující tvar signálu
+}
+
+::04-02:: DFT (Diskrétní Fourierova transformace) vypočítá:
+{
+  =Frekvenční spektrum diskrétního signálu
+  ~Časovou obálku spektra
+  ~Autokorelační funkci signálu
+  ~Impulsní odezvu systému
+}
+
+::04-03:: Jak se v Octave získá amplitudové spektrum signálu x (N vzorků)?
+{
+  =A = abs(fft(x)(1:N/2+1)) * 2/N
+  ~A = fft(x)
+  ~A = abs(ifft(x))
+  ~A = angle(fft(x))
+}
+
+::04-04:: Výraz \`f = (0:N/2)*fs/N\` v Octave vytvoří:
+{
+  =Frekvenční osu v Hz pro jednostranné spektrum
+  ~Časovou osu pro N vzorků
+  ~Normovanou fázovou osu
+  ~Vektor koeficientů Fourierovy řady
+}
+
+::04-05:: Fáze k-té frekvenční složky FFT se v Octave zjistí příkazem:
+{
+  =angle(X(k))
+  ~abs(X(k))
+  ~real(X(k))
+  ~imag(X(k))
+}
+
+::04-06:: Obdélníkový signál lze složit ze sinusů lichých harmonických s amplitudami $$1/n$$. Kolik harmonických je potřeba pro věrohodnou aproximaci?
+{
+  =Čím více, tím lépe – ale i s ~20 harmonickými je tvar rozeznatelný
+  ~Přesně 4
+  ~Přesně 2
+  ~Stačí základní harmonická
+}
+
+
+// ============================================================
+$CATEGORY: ZPI/05 Digitální filtry
+// ============================================================
+
+::05-01:: Zkratka FIR znamená:
+{
+  =Finite Impulse Response
+  ~Frequency Independent Response
+  ~Fast Inverse Response
+  ~Full Input Range
+}
+
+::05-02:: Hlavní výhoda FIR filtru oproti RC filtru je:
+{
+  =Lineární fáze – všechny frekvence jsou zpoždeny stejně
+  ~Jednodušší zapojení
+  ~Nulové zpoždění signálu
+  ~Nižší výpočetní náročnost
+}
+
+::05-03:: Jak se vypočítá mezní frekvence RC dolní propusti?
+{
+  =$$f_c = \frac{1}{2\pi R C}$$
+  ~$$f_c = 2\pi R C$$
+  ~$$f_c = \frac{R}{2\pi C}$$
+  ~$$f_c = \frac{C}{2\pi R}$$
+}
+
+::05-04:: Útlum RC dolní propusti je:
+{
+  =$$-20\ \mathrm{dB/dekádu}$$ (1. řád)
+  ~$$-40\ \mathrm{dB/dekádu}$$
+  ~$$-8\ \mathrm{dB/oktávu}$$
+  ~$$-60\ \mathrm{dB/dekádu}$$
+}
+
+::05-05:: Fáze RC dolní propusti je:
+{
+  =Nelineární – závisí na frekvenci jako $$-\arctan(f/f_c)$$
+  ~Lineární – konstantní zpoždění pro všechny frekvence
+  ~Nulová pro všechny frekvence
+  ~$$+90°$$ pro frekvence nad $$f_c$$
+}
+
+::05-06:: Výstup FIR filtru se vypočítá jako:
+{
+  =Konvoluce vstupního signálu s koeficienty $$h[k]$$: $$y[n] = \sum_{k=0}^{M} h[k] \cdot x[n-k]$$
+  ~DFT vstupního signálu
+  ~Podíl vstupního signálu a přenosové funkce
+  ~Zpětnovazební smyčka s koeficienty $$h[k]$$
+}
+
+::05-07:: Jak se v Octave vypočítají koeficienty FIR dolní propusti řádu M s mezní frekvencí $$f_c$$?
+{
+  =h = fir1(M, fc/(fs/2))
+  ~h = butter(M, fc/fs)
+  ~h = fft(1, M, fc)
+  ~h = freqz(M, fc, fs)
+}
+
+::05-08:: Přeladění FIR filtru z $$f_c = 1\ \mathrm{kHz}$$ na $$2\ \mathrm{kHz}$$ vyžaduje:
+{
+  =Přepsat jedno číslo v kódu (normovanou mezní frekvenci)
+  ~Fyzicky vyměnit součástky
+  ~Přepočítat celou matici přenosových funkcí
+  ~Změnit vzorkovací frekvenci
+}
+
+::05-09:: Vyšší řád M FIR filtru znamená:
+{
+  =Strmější přechod a větší zpoždění $$M/2$$ vzorků
+  ~Nižší výpočetní náročnost
+  ~Nelineárnější fázi
+  ~Menší zpoždění
+}
+
+::05-10:: Který typ filtru propouští pouze frekvence nad mezní frekvencí?
+{
+  =Horní propust (HP)
+  ~Dolní propust (LP)
+  ~Pásmová zádrž (BS)
+  ~Pásmová propust (BP)
+}
+
+::05-11:: FIR filtr je vždy:
+{
+  =Stabilní (na rozdíl od IIR)
+  ~Nestabilní při vysokém řádu
+  ~Stabilní jen pro symetrické koeficienty
+  ~Stejně stabilní jako RC filtr
+}
+
+
+// ============================================================
+$CATEGORY: ZPI/06 Modulace
+// ============================================================
+
+::06-01:: Proč se baseband signál před vysíláním moduluje na nosnou frekvenci?
+{
+  =Antény by pro nízké frekvence musely být kilometry dlouhé
+  ~Aby se zvýšila šířka pásma signálu
+  ~Aby se snížil výkon vysílače
+  ~Protože analogový signál nelze přímo digitalizovat
+}
+
+::06-02:: Co se mění při amplitudové modulaci (AM)?
+{
+  =Amplituda nosné $$A(t)$$ v závislosti na modulačním signálu
+  ~Frekvence nosné $$f(t)$$
+  ~Fáze nosné $$\varphi(t)$$
+  ~Celý tvar nosné se mění najednou
+}
+
+::06-03:: Šířka pásma AM signálu při modulačním signálu do $$f_{max}$$ je:
+{
+  =$$B_{AM} = 2 f_{max}$$
+  ~$$B_{AM} = f_{max}$$
+  ~$$B_{AM} = 4 f_{max}$$
+  ~$$B_{AM} = f_{max} / 2$$
+}
+
+::06-04:: Proč má AM horší šumovou odolnost než FM?
+{
+  =Šum mění amplitudu, která nese informaci; FM kóduje informaci do frekvence/fáze
+  ~Protože AM používá nižší nosnou frekvenci
+  ~Protože AM má širší pásmo
+  ~Protože FM používá digitální modulaci
+}
+
+::06-05:: BPSK modulace přenáší na jeden symbol:
+{
+  =1 bit (2 body v konstelaci: $$+1$$ a $$-1$$)
+  ~2 bity
+  ~4 bity
+  ~8 bitů
+}
+
+::06-06:: QPSK modulace přenáší na jeden symbol:
+{
+  =2 bity (4 body v konstelaci)
+  ~1 bit
+  ~4 bity
+  ~8 bitů
+}
+
+::06-07:: 16-QAM přenáší na jeden symbol:
+{
+  =4 bity (16 bodů v konstelaci)
+  ~2 bity
+  ~8 bitů
+  ~16 bitů
+}
+
+::06-08:: Co je to konstelační diagram?
+{
+  =Diagram symbolů v IQ rovině (I = in-phase, Q = quadrature)
+  ~Graf amplitudy v čase
+  ~Frekvenční spektrum modulovaného signálu
+  ~Tabulka koeficientů FEC kodéru
+}
+
+::06-09:: OFDM rozděluje data na N nosných proto, aby:
+{
+  =Symbol byl dostatečně dlouhý a mezisymbolové rušení z multipathu se vešlo do guard intervalu
+  ~Zvýšila se výstupní energie signálu
+  ~Snížila se spotřeba vysílače
+  ~Eliminoval se Dopplerův jev
+}
+
+::06-10:: Cliff efekt u digitálního vysílání znamená:
+{
+  =Pod určitou úrovní SNR signál okamžitě přestane fungovat (obraz buď OK, nebo nic)
+  ~Signál postupně klesá na okraji pokrytí jako analogová TV
+  ~Frekvence signálu klesá v okrajových oblastech
+  ~Modulace se automaticky přepne na AM
+}
+
+::06-11:: Dopplerův posuv frekvence $$f_d$$ při radarovém/komunikačním spojení závisí na:
+{
+  =Relativní rychlosti $$v$$, nosné frekvenci $$f_c$$ a kosinu úhlu pohybu
+  ~Pouze na vzdálenosti mezi vysílačem a přijímačem
+  ~Výkonu vysílače a citlivosti přijímače
+  ~Šířce pásma modulačního signálu
+}
+
+::06-12:: DVB-T2 používá modulaci:
+{
+  =OFDM s QAM (až 256-QAM)
+  ~Čisté AM
+  ~FM
+  ~Pouze BPSK
+}
+
+
+// ============================================================
+$CATEGORY: ZPI/07 Radarová a VF technika
+// ============================================================
+
+::07-01:: Zkratka RADAR znamená:
+{
+  =Radio Detection And Ranging
+  ~Radio Direction And Ranging
+  ~Remote Area Detection And Ranging
+  ~Radio Data Acquisition and Recording
+}
+
+::07-02:: Základní vzorec pro vzdálenost cíle z doby letu $$\Delta t$$ je:
+{
+  =$$R = \frac{c \cdot \Delta t}{2}$$ (faktor 2 = cesta tam i zpět)
+  ~$$R = c \cdot \Delta t$$
+  ~$$R = \frac{c}{2 \cdot \Delta t}$$
+  ~$$R = \frac{\Delta t}{2c}$$
+}
+
+::07-03:: CW radar (continuous wave) umí měřit:
+{
+  =Pouze rychlost (Dopplerův jev) – ne vzdálenost
+  ~Pouze vzdálenost
+  ~Vzdálenost i rychlost zároveň
+  ~Azimut a elevaci cíle
+}
+
+::07-04:: FMCW radar oproti pulznímu umožňuje:
+{
+  =Měření vzdálenosti i rychlosti z jediného nepřetržitého vysílání (chirp)
+  ~Měření pouze azimutu
+  ~Výrazně vyšší výstupní výkon
+  ~Provoz bez antény
+}
+
+::07-05:: Cosinus efekt u radarového rychloměru způsobuje:
+{
+  =Naměřená rychlost je nižší než skutečná, pokud radar nestojí přesně v ose pohybu ($$\theta > 0°$$)
+  ~Přeceňování rychlosti pohybujícího se cíle
+  ~Záporný Dopplerův posuv pro přibližující se cíl
+  ~Zrcadlení obrazu v konstelačním diagramu
+}
+
+::07-06:: Izotropní zářič je:
+{
+  =Idealizovaný referenční model, který vyzařuje stejně do všech směrů
+  ~Drátová anténa délky $$\lambda/2$$
+  ~Parabolická anténa s nejvyšším možným ziskem
+  ~Anténa bez hlavního laloku
+}
+
+
+// ============================================================
+$CATEGORY: ZPI/08 Mobilní síť
+// ============================================================
+
+::08-01:: Zkratka BTS znamená:
+{
+  =Base Transceiver Station (základnová stanice)
+  ~Broadband Transmission System
+  ~Basic Terminal Server
+  ~Burst Timing Synchronization
+}
+
+::08-02:: Proč je mobilní síť rozdělena do buněk?
+{
+  =Aby bylo možné znovu použít stejné frekvence v dostatečně vzdálených buňkách a obsloužit více uživatelů
+  ~Protože jedna stanice nedosáhne dostatečného výkonu
+  ~Aby se snížila cena základnových stanic
+  ~Protože zákon zakazuje jednu silnou stanici
+}
+
+::08-03:: Handover (předání spojení) nastane, když:
+{
+  =RSSI klesne pod práh a sousední BTS je dostatečně silnější (hystereze)
+  ~Uživatel zmáčkne tlačítko na telefonu
+  ~Hovor skončí a začne nový
+  ~Frekvence kanálu přesáhne 2 GHz
+}
+
+::08-04:: Soft handover (typicky CDMA/3G) se liší od hard handoveru tím, že:
+{
+  =Zařízení komunikuje se dvěma BTS zároveň, bez přerušení
+  ~Přeruší staré spojení a naváže nové – rychleji
+  ~Probíhá bez vědomí uživatele
+  ~Vyžaduje fyzické přepnutí SIM karty
+}
+
+::08-05:: Metoda lokalizace TDOA (Time Difference of Arrival):
+{
+  =Měří rozdíl dob příjmu signálu z více stanic a určí polohu hyperbolickými průsečíky
+  ~Měří úroveň RSSI ze tří stanic a provede trilateration
+  ~Ví jen, v které buňce se telefon nachází (Cell-ID)
+  ~Používá pouze GPS satelity
+}
+
+::08-06:: GPS pro určení polohy ve 3D potřebuje minimálně:
+{
+  =4 satelity
+  ~3 satelity
+  ~2 satelity
+  ~1 satelit
+}
+
+::08-07:: Multipath v městském prostředí způsobuje:
+{
+  =Zdánlivě větší vzdálenost od BTS (odraz prodlouží cestu) → chyba v RSSI lokalizaci
+  ~Dopplerův posuv signálu
+  ~Snížení nosné frekvence
+  ~Automatický přechod na nižší modulaci
+}
+
+::08-08:: Guard interval v TDMA/OFDM kontextu mobilní sítě slouží k:
+{
+  =Ochraně před mezisymbolovým rušením (ISI) způsobeným multipathovou propagací
+  ~Oddělení kanálů sousedních buněk
+  ~Synchronizaci hodinového signálu BTS
+  ~Šifrování přenášených dat
+}
+
+
+// ============================================================
+$CATEGORY: ZPI/09 IoT technologie
+// ============================================================
+
+::09-01:: Co je IoT?
+{
+  =Internet věcí – miliardy zařízení (senzory, aktuátory) připojených k internetu
+  ~Průmyslový operační systém pro stroje
+  ~Protokol pro přenos velkých datových souborů
+  ~Standard pro bezdrátové nabíjení
+}
+
+::09-02:: LoRa fyzická vrstva používá modulaci:
+{
+  =CSS (Chirp Spread Spectrum)
+  ~OFDM
+  ~BPSK
+  ~AM
+}
+
+::09-03:: LoRaWAN provozuje v EU na frekvenci:
+{
+  =868 MHz (nelicencované ISM pásmo)
+  ~915 MHz
+  ~2,4 GHz
+  ~433 MHz
+}
+
+::09-04:: Duty cycle 1 % v EU pro LoRaWAN znamená:
+{
+  =Zařízení smí vysílat max. 1 % doby
+  ~Zařízení musí vysílat alespoň 1 % doby
+  ~Výkon musí být snížen o 1 %
+  ~Šířka pásma je omezena na 1 % kanálu
+}
+
+::09-05:: NB-IoT pracuje v:
+{
+  =Licencovaném mobilním pásmu (GSM/LTE blok), šířka 200 kHz
+  ~Nelicencovaném ISM pásmu 868 MHz
+  ~Pásmě 2,4 GHz (WiFi)
+  ~Pásmě 5 GHz
+}
+
+::09-06:: Hlavní výhoda NB-IoT oproti LoRaWAN:
+{
+  =Extrémní pokrytí (suterény, sklepy) díky vyššímu zisku a PSM/eDRX režimům s baterií 10+ let
+  ~Vlastní infrastruktura bez operátora
+  ~Nižší cena modulu
+  ~Nepotřebuje SIM kartu
+}
+
+::09-07:: LTE-M (CatM1) se liší od NB-IoT tím, že:
+{
+  =Podporuje handover a hlas – vhodné pro sledování vozidel a nositelnou elektroniku
+  ~Má nižší datovou rychlost
+  ~Nepotřebuje licencované pásmo
+  ~Má větší dosah
+}
+
+::09-08:: The Things Network (TTN) je:
+{
+  =Komunitní veřejná LoRaWAN síť s otevřenými gateways
+  ~Mobilní operátor provozující NB-IoT v ČR
+  ~Výrobce LoRa čipů (fyzická vrstva)
+  ~Protokol pro šifrování IoT dat
+}
